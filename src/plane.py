@@ -1,5 +1,9 @@
 class Plane:
+    """Представляет объект самолета с валидацией данных и логикой сравнения."""
+
     def __init__(self, country, callsign, speed, geo_altitude):
+        """Инициализирует объект Plane и выполняет автоматическую валидацию типов."""
+
         # Валидируем данные при создании объекта
         self.country = self.__validate_str(country)
         self.callsign = self.__validate_str(callsign)
@@ -20,6 +24,8 @@ class Plane:
         return self.geo_altitude <= other.geo_altitude
 
     def to_dict(self):
+        """Преобразует объект самолета в словарь для сериализации в JSON."""
+
         return {
             "country": self.country,
             "callsign": self.callsign,

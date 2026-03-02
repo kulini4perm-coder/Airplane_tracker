@@ -21,6 +21,8 @@ class AbstractFileManager(ABC):
 
 
 class JSONFileManager(AbstractFileManager):
+    """Менеджер для работы с локальным JSON-хранилищем данных о самолетах."""
+
     # Метод для чтения
     def _load_data(self):
         try:
@@ -36,6 +38,8 @@ class JSONFileManager(AbstractFileManager):
 
     # Метод для добавления
     def add_info(self, plane_object):
+        """Добавляет данные о самолете в файл, если такой записи еще нет."""
+
         data = self._load_data()
 
         # Превращаем объект в словарь
@@ -56,6 +60,7 @@ class JSONFileManager(AbstractFileManager):
 
     def delete_info(self, callsign):
         """Удаляет самолет по позывному"""
+
         data = self._load_data()
         # Фильтруем список, оставляя только те самолеты, чей позывной не совпадает
         new_data = [p for p in data if p.get("callsign") != callsign]

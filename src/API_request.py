@@ -1,8 +1,7 @@
 from abc import ABC, abstractmethod
+from typing import Any, Dict, Optional
 
 import requests
-
-from typing import Dict, Any, List, Optional
 
 
 class AbstractAdapter(ABC):
@@ -17,6 +16,7 @@ class AbstractAdapter(ABC):
 
 
 class APIAdapter(AbstractAdapter):
+    """Адаптер для работы с внешними авиационными и географическими API."""
 
     def __init__(self) -> None:
         self.openstreetmap_url = "https://nominatim.openstreetmap.org/search"
@@ -24,6 +24,8 @@ class APIAdapter(AbstractAdapter):
         self.aeroplanes: Optional[Dict[str, Any]] = None
 
     def get_coordinates(self, country: str) -> list[float]:
+        """Получает координаты для указанной страны."""
+
         headers_nominatim = {"User-Agent": "test-app/1.0"}
         params_nominatim: Dict[str, Any] = {'country': country, 'format': 'json', 'limit': 1}
 
@@ -40,6 +42,7 @@ class APIAdapter(AbstractAdapter):
         return [float(x) for x in data[0].get("boundingbox")]
 
     def get_aeroplanes(self, country: str) -> dict:
+        """Запрашивает данные о самолетах в воздушном пространстве страны."""
 
         coords = self.get_coordinates(country)
         params: Dict[str, float] = {
